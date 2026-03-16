@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esfera Mágica</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            color: white;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .esfera {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background-color: #ff6b6b;
+            box-shadow: 
+                0 20px 30px rgba(0,0,0,0.3),
+                inset 0 -10px 20px rgba(0,0,0,0.3),
+                inset 0 10px 20px rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            margin: 0 auto;
+        }
+
+        .esfera:hover {
+            transform: scale(1.1);
+        }
+
+        .instrucao {
+            margin-top: 20px;
+            font-size: 18px;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✨ Esfera Mágica ✨</h1>
+        <div class="esfera" id="esfera" onmouseenter="mudarCor()"></div>
+        <p class="instrucao">Passe o mouse sobre a esfera para mudar sua cor!</p>
+    </div>
+
+    <script>
+        function mudarCor() {
+            // Gera valores aleatórios para RGB (0-255)
+            const r = Math.floor(Math.random() * 256);
+            const g = Math.floor(Math.random() * 256);
+            const b = Math.floor(Math.random() * 256);
+            
+            // Aplica a nova cor à esfera
+            const esfera = document.getElementById('esfera');
+            esfera.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+        }
+    </script>
+</body>
+</html>
